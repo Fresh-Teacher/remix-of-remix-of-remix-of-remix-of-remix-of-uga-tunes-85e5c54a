@@ -25,7 +25,7 @@ export const Route = createFileRoute('/song/$artistId/$songId')({
     const path = `/song/${params.artistId}/${params.songId}`;
     const head = musicHead(
       track ? `${track.title} · ${track.artist}` : 'Song unavailable',
-      track ? `Listen to ${track.title} by ${track.artist}, explore more songs and share the track on UgaTunes.` : 'This song is unavailable on UgaTunes.',
+      track ? `Listen to ${track.title} by ${track.artist}, explore more songs and share the track on Fresh Music.` : 'This song is unavailable on Fresh Music.',
       track?.cover,
       path,
       'music.song',
@@ -107,12 +107,12 @@ function SongPage() {
       <div>
         <p className="section-eyebrow">Listen and discover</p>
         <h2 id="about-song">About this song</h2>
-        <p>“{track.title}” is a track by {artist.name} in the UgaTunes listening collection. Start it here without leaving the page, then continue browsing while the music plays.</p>
+        <p>“{track.title}” is a track by {artist.name} in the Fresh Music listening collection. Start it here without leaving the page, then continue browsing while the music plays.</p>
       </div>
       <dl className="song-facts">
         <div><dt>Artist</dt><dd><Link to="/artist/$artistId" params={{ artistId }}>{artist.name}</Link></dd></div>
         <div><dt>Media</dt><dd>{track.audioUrl ? 'Audio stream' : 'Audio unavailable'}</dd></div>
-        <div><dt>Collection</dt><dd>UgaTunes music catalog</dd></div>
+        <div><dt>Collection</dt><dd>Fresh Music music catalog</dd></div>
       </dl>
     </section>
 

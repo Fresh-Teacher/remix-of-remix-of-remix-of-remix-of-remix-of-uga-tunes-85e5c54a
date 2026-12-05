@@ -90,9 +90,9 @@ export function musicHead(title:string,description:string,image?:string,path?:st
  const url = absoluteUrl(path);
  return {
   meta:[
-   {title:`${title} — UgaTunes`},
+   {title:`${title} — Fresh Music`},
    {name:'description',content:description},
-   {property:'og:title',content:`${title} — UgaTunes`},
+   {property:'og:title',content:`${title} — Fresh Music`},
    {property:'og:description',content:description},
    {property:'og:type',content:type},
    {name:'twitter:card',content:'summary_large_image'},

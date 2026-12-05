@@ -42,5 +42,5 @@ export function AppShell({children}:{children:ReactNode}) {
     </div>
     <ThemeToggle />
   </div></header>
-  <main className="app-main">{children}<footer className="site-footer"><span>© {new Date().getUTCFullYear()} UgaTunes. Ugandan music.</span><nav className="footer-links" aria-label="Site information"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/copyright">Copyright</Link><Link to="/artists" search={{letter:'All',q:'',page:1}}>Browse artists</Link></nav></footer></main><BackToTop /></>;
+  <main className="app-main">{children}<footer className="site-footer"><span>© {new Date().getUTCFullYear()} Fresh Music. Ugandan music.</span><nav className="footer-links" aria-label="Site information"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/copyright">Copyright</Link><Link to="/artists" search={{letter:'All',q:'',page:1}}>Browse artists</Link></nav></footer></main><BackToTop /></>;
 }

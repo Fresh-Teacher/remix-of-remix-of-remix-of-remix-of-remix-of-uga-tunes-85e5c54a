@@ -58,4 +58,4 @@ External action: publishing and deployed-site verification remain unrequested.
 - [x] Show the site name "Fresh Music" in the top bar and the side menu.
 - [x] Replace the always-open search box with a search icon that opens the full box for typing.
 - [x] Test the top bar rules and verify the phone and desktop views.
-- [ ] Decide whether "Fresh Music" replaces "UgaTunes" everywhere (footer, page titles, About/Privacy/Terms) or only in the top bar.
+- [x] "Fresh Music" replaces "UgaTunes" everywhere visitors can see.

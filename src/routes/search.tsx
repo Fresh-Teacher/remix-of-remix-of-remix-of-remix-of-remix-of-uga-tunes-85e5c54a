@@ -20,7 +20,7 @@ export const Route = createFileRoute('/search')({
   }),
   loaderDeps: ({ search }) => ({ q: search.q, page: search.page }),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(searchOptions(deps.q, deps.page)),
-  head: () => musicHead('Search music', 'Find artists and songs in the UgaTunes music collection.', undefined, '/search'),
+  head: () => musicHead('Search music', 'Find artists and songs in the Fresh Music music collection.', undefined, '/search'),
   errorComponent: CatalogError,
   notFoundComponent: MissingMusic,
   component: SearchPage,

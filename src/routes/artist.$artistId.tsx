@@ -14,7 +14,7 @@ export const Route = createFileRoute('/artist/$artistId')({
     const path = `/artist/${params.artistId}`;
     const head = musicHead(
       artist?.name ?? 'Artist unavailable',
-      artist ? `Explore ${artist.name}'s ${artist.tracks.length.toLocaleString()} songs on UgaTunes. Play the collection, find tracks and share the artist page.` : 'This artist is unavailable on UgaTunes.',
+      artist ? `Explore ${artist.name}'s ${artist.tracks.length.toLocaleString()} songs on Fresh Music. Play the collection, find tracks and share the artist page.` : 'This artist is unavailable on Fresh Music.',
       artist?.image,
       path,
       'music.artist',
@@ -58,14 +58,14 @@ function ArtistPage() {
       <div className="min-w-0">
         <p className="profile-kicker">Artist</p>
         <h1>{artist.name}</h1>
-        <p className="profile-summary">{artist.tracks.length.toLocaleString()} songs in the UgaTunes collection</p>
+        <p className="profile-summary">{artist.tracks.length.toLocaleString()} songs in the Fresh Music collection</p>
         <div className="profile-actions">
           <Button disabled={!first} onClick={() => { if (first) player.playTrack(first, artist.tracks); }}><Play fill="currentColor" />Play all</Button>
           <Button variant="outline" aria-label="Shuffle artist songs" disabled={!first} onClick={() => {
             const track = artist.tracks[Math.floor(Math.random() * artist.tracks.length)];
             if (track) { player.setShuffle(true); player.playTrack(track, artist.tracks); }
           }}><Shuffle />Shuffle</Button>
-          <ShareButton title={`${artist.name} on UgaTunes`} label="Share artist" />
+          <ShareButton title={`${artist.name} on Fresh Music`} label="Share artist" />
         </div>
       </div>
     </div>
