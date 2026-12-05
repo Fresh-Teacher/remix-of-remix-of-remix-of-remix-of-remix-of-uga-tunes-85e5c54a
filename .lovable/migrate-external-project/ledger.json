@@ -1,0 +1,111 @@
+{
+  "source": "github",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "GitHub app source",
+      "outcome": "import",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "schema",
+      "source": "No database code or schema detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "records",
+      "source": "Bundled static music catalogs",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "auth identities",
+      "source": "No login or user store detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "authorization",
+      "source": "Public music browsing",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Bundled public artwork",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "external providers",
+      "source": "External audio and Howwe download URLs",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Static catalog JSON endpoints",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "callbacks",
+      "source": "None detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "webhooks",
+      "source": "None detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "secrets",
+      "source": "No required service credentials detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "cutover",
+      "source": "No published target yet",
+      "outcome": "pending publication",
+      "status": "pending",
+      "next_action": "Publish and verify the deployed app when requested."
+    },
+    {
+      "capability": "verification",
+      "source": "Source test suite and browsing/player flows",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": ""
+    }
+  ],
+  "verification_evidence": {
+    "tests": "70 tests passed across 9 files",
+    "build": "build OK",
+    "browser": "Phone 360x575 and desktop 1440x1000: real audio advances, pause/resume works, playback persists through search, artist and song navigation; no page errors.",
+    "catalog": "19,669 artists; 102,278 songs; all 25,731 bundled public files match the source byte-for-byte.",
+    "downloads": "Representative Howwe download returns HTTP 200 audio/mpeg.",
+    "scope": "App source imported, not the GitHub repository webpage; target runtime and dependencies retained."
+  }
+}

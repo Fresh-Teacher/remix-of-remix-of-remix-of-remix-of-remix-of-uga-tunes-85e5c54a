@@ -1,0 +1,44 @@
+# Import UgaTunes app
+- [x] Inspect the GitHub source and preserve the target runtime.
+- [x] Import app pages, music player, catalogs, and bundled artwork.
+- [x] Run regression tests and check the preview.
+- [x] Verify phone and desktop browsing, search, and real playback.
+- [x] Record any remaining deployment checks.
+
+External action: publishing and deployed-site verification remain unrequested.
+
+# Catalog-loading error
+- [x] Preserve preview access for same-origin server catalog requests.
+- [x] Run regression tests and verify refreshed catalog and search pages on phone and desktop.
+
+# Song navigation and listening controls
+- [x] Make song thumbnails open their song pages.
+- [x] Add play/pause and download icons to musician lists, editorial top 10, and quick picks.
+- [x] Give Find your sound independent play/pause controls and linked collection pages.
+- [x] Test the controls and verify phone and desktop flows.
+
+# Share previews and page addresses
+- [x] Serve absolute canonical and social page addresses instead of relative ones.
+- [x] Show cover art on the UgaTunes 100 and collection share previews.
+- [x] Test the metadata rules.
+- [ ] Add a sitemap once the public web address is known.
+
+# Music player modal clarity
+- [x] Label Minimise and Close and replace More with the current playback speed.
+- [x] Display actual buffered audio behind playback progress.
+- [x] Run player tests and verify listening controls on phone and desktop.
+
+# Minimised player placement
+- [x] Move the icon-only minimised player opposite Back to Top and make the site logo circular.
+- [x] Verify placement and restoring playback on phone and desktop.
+
+# Queue playback
+- [x] Reproduce and correct shuffle behavior and automatically advance at song end.
+- [x] Show the actual Up Next song below the thumbnail.
+- [x] Allow queue reordering without interrupting the current song.
+- [x] Test playback rules and verify the phone and desktop player.
+
+# Player artwork size and next song row
+- [x] Move the next-song row below the player controls and grow the artwork to the largest size that fits.
+- [x] Label the row "Next Song:" and slide the song name into it.
+- [x] Verify the label, the slide-in, and that the row stays on screen on phone and desktop.
