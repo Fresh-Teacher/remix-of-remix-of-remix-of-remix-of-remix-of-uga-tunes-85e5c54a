@@ -53,3 +53,9 @@ External action: publishing and deployed-site verification remain unrequested.
 - [x] Place the search box in the top navigation bar on phone as well as desktop.
 - [x] Keep the three-line menu and its Home, Artists and Discover links.
 - [x] Run the tests and verify the phone view.
+
+# Site name and search icon
+- [x] Show the site name "Fresh Music" in the top bar and the side menu.
+- [x] Replace the always-open search box with a search icon that opens the full box for typing.
+- [x] Test the top bar rules and verify the phone and desktop views.
+- [ ] Decide whether "Fresh Music" replaces "UgaTunes" everywhere (footer, page titles, About/Privacy/Terms) or only in the top bar.
