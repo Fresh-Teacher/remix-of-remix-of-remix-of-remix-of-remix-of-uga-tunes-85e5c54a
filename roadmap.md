@@ -47,3 +47,9 @@ External action: publishing and deployed-site verification remain unrequested.
 - [x] Move the next-song row below the player controls and grow the artwork to the largest size that fits.
 - [x] Label the row "Next Song:" and slide the song name into it.
 - [x] Verify the label, the slide-in, and that the row stays on screen on phone and desktop.
+
+# Top bar navigation
+- [x] Remove the sticky bottom navigation with its Home, Search, Artists and Discover icons.
+- [x] Place the search box in the top navigation bar on phone as well as desktop.
+- [x] Keep the three-line menu and its Home, Artists and Discover links.
+- [x] Run the tests and verify the phone view.
