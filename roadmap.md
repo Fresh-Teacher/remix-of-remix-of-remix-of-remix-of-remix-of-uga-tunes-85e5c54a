@@ -21,7 +21,12 @@ External action: publishing and deployed-site verification remain unrequested.
 - [x] Serve absolute canonical and social page addresses instead of relative ones.
 - [x] Show cover art on the UgaTunes 100 and collection share previews.
 - [x] Test the metadata rules.
-- [ ] Add a sitemap once the public web address is known.
+- [x] Serve the sitemap and crawler rules from the site's own live address.
+
+# Sitemap and crawler rules
+- [x] List every page that answers directly, plus chart, collection and artist pages.
+- [x] Point the crawler rules at the sitemap on the site's own address.
+- [x] Test the sitemap rules and verify both addresses on the preview.
 
 # Music player modal clarity
 - [x] Label Minimise and Close and replace More with the current playback speed.

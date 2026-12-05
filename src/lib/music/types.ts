@@ -8,5 +8,6 @@ export function normalize(value: string) { return value.toLowerCase().replace(/[
 export function adaptArtist(id: string, data: RawArtist): ArtistData {
  return { id, name: data.artist.name, image: data.artist.image_url ?? '', tracks: data.tracks.map((t,i) => ({ id: `${t.song_id ?? i}-${i}`, title: t.title || 'Untitled', artist: data.artist.name, artistId:id, audioUrl:t.audio_url ?? '', cover:t.cover || data.artist.image_url || '' })) };
 }
+export const PAGE_SIZE = 25;
 export function pageNumber(value: unknown) { const n=Number(value); return Number.isFinite(n) ? Math.max(1,Math.floor(n)) : 1; }
 export function songInArtist(artist: ArtistData, id: string) { return artist.tracks.find(t=>t.id===id); }

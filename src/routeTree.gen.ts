@@ -16,7 +16,9 @@ import { Route as CopyrightRouteImport } from './routes/copyright'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as EddykenzoRouteImport } from './routes/eddykenzo'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Top100RouteImport } from './routes/top-100'
 import { Route as Top10RouteImport } from './routes/top10'
@@ -60,9 +62,19 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -109,7 +121,9 @@ export interface FileRoutesByFullPath {
   '/discover': typeof DiscoverRoute
   '/eddykenzo': typeof EddykenzoRoute
   '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/top-100': typeof Top100Route
   '/top10': typeof Top10Route
@@ -126,7 +140,9 @@ export interface FileRoutesByTo {
   '/discover': typeof DiscoverRoute
   '/eddykenzo': typeof EddykenzoRoute
   '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/top-100': typeof Top100Route
   '/top10': typeof Top10Route
@@ -144,7 +160,9 @@ export interface FileRoutesById {
   '/discover': typeof DiscoverRoute
   '/eddykenzo': typeof EddykenzoRoute
   '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/top-100': typeof Top100Route
   '/top10': typeof Top10Route
@@ -163,7 +181,9 @@ export interface FileRouteTypes {
     | '/discover'
     | '/eddykenzo'
     | '/privacy'
+    | '/robots.txt'
     | '/search'
+    | '/sitemap.xml'
     | '/terms'
     | '/top-100'
     | '/top10'
@@ -180,7 +200,9 @@ export interface FileRouteTypes {
     | '/discover'
     | '/eddykenzo'
     | '/privacy'
+    | '/robots.txt'
     | '/search'
+    | '/sitemap.xml'
     | '/terms'
     | '/top-100'
     | '/top10'
@@ -197,7 +219,9 @@ export interface FileRouteTypes {
     | '/discover'
     | '/eddykenzo'
     | '/privacy'
+    | '/robots.txt'
     | '/search'
+    | '/sitemap.xml'
     | '/terms'
     | '/top-100'
     | '/top10'
@@ -215,7 +239,9 @@ export interface RootRouteChildren {
   DiscoverRoute: typeof DiscoverRoute
   EddykenzoRoute: typeof EddykenzoRoute
   PrivacyRoute: typeof PrivacyRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SearchRoute: typeof SearchRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   Top100Route: typeof Top100Route
   Top10Route: typeof Top10Route
@@ -276,11 +302,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -343,7 +383,9 @@ const rootRouteChildren: RootRouteChildren = {
   DiscoverRoute: DiscoverRoute,
   EddykenzoRoute: EddykenzoRoute,
   PrivacyRoute: PrivacyRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SearchRoute: SearchRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   Top100Route: Top100Route,
   Top10Route: Top10Route,
