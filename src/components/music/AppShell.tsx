@@ -8,6 +8,7 @@ import { SearchForm } from './CatalogUI';
 import logoAsset from '@/assets/binyanyanyanya-logo.png.asset.json';
 
 function BrandMark(){return <img className="brand-logo" src={logoAsset.url} alt="" width={36} height={36} />;}
+function BrandText(){return <span className="brand-text"><span className="brand-name">BINYANYANYANYA</span><span className="brand-tagline">Tuliku, Kwetuli</span></span>;}
 
 export function AppShell({children}:{children:ReactNode}) {
   const navigate=useNavigate();const path=useLocation({select:l=>l.pathname});
@@ -26,7 +27,7 @@ export function AppShell({children}:{children:ReactNode}) {
     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
       <SheetTrigger asChild><Button variant="ghost" size="icon" className="shrink-0 md:hidden" aria-label="Open navigation menu" title="Open navigation menu"><Menu /></Button></SheetTrigger>
       <SheetContent side="left" className="side-navigation" aria-describedby={undefined}>
-        <SheetTitle className="flex items-center gap-3"><BrandMark/>Binyanyanyanya</SheetTitle>
+        <SheetTitle className="flex items-center gap-3"><BrandMark/><BrandText/></SheetTitle>
         <nav aria-label="Side navigation" className="side-links">
           <SheetClose asChild><Button asChild variant="ghost" className={path==='/'?'side-link active':'side-link'}><Link to="/" aria-current={path==='/'?'page':undefined}><Home />Home</Link></Button></SheetClose>
           <SheetClose asChild><Button asChild variant="ghost" className={path.startsWith('/artist')?'side-link active':'side-link'}><Link to="/artists" search={{letter:'All',q:'',page:1}} aria-current={path.startsWith('/artist')?'page':undefined}><Users />Artists</Link></Button></SheetClose>
@@ -34,7 +35,7 @@ export function AppShell({children}:{children:ReactNode}) {
         </nav>
       </SheetContent>
     </Sheet>
-    <Link to="/" aria-label="Binyanyanyanya home" className="brand"><BrandMark/><span className="brand-name">Binyanyanyanya</span></Link>
+    <Link to="/" aria-label="Binyanyanyanya home" className="brand"><BrandMark/><BrandText/></Link>
     <nav aria-label="Main navigation" className="desktop-links"><Link to="/" className={path==='/'?'active':''} aria-current={path==='/'?'page':undefined}>Discover</Link><Link to="/artists" search={{letter:'All',q:'',page:1}} className={path.startsWith('/artist')?'active':''} aria-current={path.startsWith('/artist')?'page':undefined}>Artists</Link></nav>
     <div className={searchOpen?'header-search is-open':'header-search'} ref={searchRef} onKeyDown={e=>{if(e.key==='Escape') setSearchOpen(false);}}>
       <Button variant="ghost" size="icon" className="search-toggle shrink-0" aria-label="Open search" title="Search" onClick={()=>setSearchOpen(true)}><Search/></Button>

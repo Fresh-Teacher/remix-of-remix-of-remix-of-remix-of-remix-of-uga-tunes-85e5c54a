@@ -64,7 +64,9 @@
 .see-all-link { display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:600; color:var(--muted-foreground); white-space:nowrap; }
 .see-all-link:hover { color:var(--primary); }
 .pager { margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px; }
-.brand-name { font-size:18px; color:oklch(0.62 0.22 25); }
+.brand-text { display:flex; flex-direction:column; line-height:1.08; white-space:nowrap; }
+.brand-name { font-size:18px; color:oklch(0.62 0.22 25); letter-spacing:.01em; }
+.brand-tagline { font-size:10px; font-weight:600; letter-spacing:.14em; color:var(--muted-foreground); }
 .desktop-links { display:flex; gap:28px; font-size:14px; color:var(--muted-foreground); }
 .desktop-links .active,.desktop-links a:hover { color:var(--foreground); }
 .header-search { margin-left:auto; min-width:0; display:flex; align-items:center; justify-content:flex-end; gap:8px; }
@@ -135,7 +137,8 @@ input[type=range] { accent-color:var(--primary); cursor:pointer; }
  .header-inner { padding:10px 16px; min-height:56px; gap:12px; }
  .desktop-links { display:none; }
  .brand { gap:8px; }
- .brand-name { font-size:15px; }
+ .brand-name { font-size:13px; }
+ .brand-tagline { font-size:8px; letter-spacing:.1em; }
  .brand-logo { width:30px; height:30px; }
  .header-search { width:auto; }
  .header-search.is-open { flex:1 1 auto; }

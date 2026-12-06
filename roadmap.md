@@ -69,3 +69,8 @@ External action: publishing and deployed-site verification remain unrequested.
 - [x] Drop the black tile behind the logo so the transparent artwork sits directly on the bar.
 - [x] Render "Binyanyanyanya" in tomato red in the top navigation bar.
 - [x] Verify phone and desktop headers.
+
+# Capital name and tagline
+- [x] Show the name in capital letters BINYANYANYANYA with "Tuliku, Kwetuli" beneath it.
+- [x] Make both the name and the tagline open the home page when clicked.
+- [x] Test the top bar rules and verify phone, desktop and the side menu.
