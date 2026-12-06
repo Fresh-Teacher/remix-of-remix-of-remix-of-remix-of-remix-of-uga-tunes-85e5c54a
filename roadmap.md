@@ -64,3 +64,8 @@ External action: publishing and deployed-site verification remain unrequested.
 - [x] Use the uploaded tomato musical-note artwork as the top bar logo and browser tab icon.
 - [x] Rename the site to Binyanyanyanya everywhere visitors can see it.
 - [x] Test the top bar rules and verify the phone and desktop views.
+
+# Logo background and tomato-red name
+- [x] Drop the black tile behind the logo so the transparent artwork sits directly on the bar.
+- [x] Render "Binyanyanyanya" in tomato red in the top navigation bar.
+- [x] Verify phone and desktop headers.
