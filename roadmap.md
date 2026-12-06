@@ -59,3 +59,8 @@ External action: publishing and deployed-site verification remain unrequested.
 - [x] Replace the always-open search box with a search icon that opens the full box for typing.
 - [x] Test the top bar rules and verify the phone and desktop views.
 - [x] "Fresh Music" replaces "UgaTunes" everywhere visitors can see.
+
+# Brand name and logo
+- [x] Use the uploaded tomato musical-note artwork as the top bar logo and browser tab icon.
+- [x] Rename the site to Binyanyanyanya everywhere visitors can see it.
+- [x] Test the top bar rules and verify the phone and desktop views.

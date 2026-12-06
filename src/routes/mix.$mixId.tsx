@@ -18,7 +18,7 @@ export const Route = createFileRoute('/mix/$mixId')({
   },
   head: ({ loaderData, params }) => musicHead(
     loaderData?.title ?? 'Collection unavailable',
-    loaderData ? `Listen to ${loaderData.title}: ${loaderData.tracks.length} songs selected from the Fresh Music music catalog.` : 'This Fresh Music collection is unavailable.',
+    loaderData ? `Listen to ${loaderData.title}: ${loaderData.tracks.length} songs selected from the Binyanyanyanya music catalog.` : 'This Binyanyanyanya collection is unavailable.',
     shareImage(loaderData?.tracks[0]?.cover),
     `/mix/${params.mixId}`,
   ),
@@ -44,7 +44,7 @@ function MixPage() {
     <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Discover</Link><ChevronRight /><span aria-current="page">{collection.title}</span></nav>
     <header className="mix-profile">
       <div className="mix-cover">{collection.tracks.slice(0, 4).map(track => <Artwork key={`${track.artistId}-${track.id}`} src={track.cover} name={track.title} />)}</div>
-      <div><p className="profile-kicker">Fresh Music selection</p><h1>{collection.title}</h1><p className="text-muted-foreground">{collection.tracks.length} songs</p><Button onClick={() => { const first = collection.tracks[0]; if (active) player.toggle(); else if (first) player.playTrack(first, collection.tracks); }}>{busy ? <Pause /> : <Play />}{busy ? 'Pause' : 'Play'}</Button></div>
+      <div><p className="profile-kicker">Binyanyanyanya selection</p><h1>{collection.title}</h1><p className="text-muted-foreground">{collection.tracks.length} songs</p><Button onClick={() => { const first = collection.tracks[0]; if (active) player.toggle(); else if (first) player.playTrack(first, collection.tracks); }}>{busy ? <Pause /> : <Play />}{busy ? 'Pause' : 'Play'}</Button></div>
     </header>
     <div className="track-list">{collection.tracks.slice(start, start + PAGE_SIZE).map((track, index) => <TrackRow key={`${track.artistId}-${track.id}`} track={track} index={start + index} queue={collection.tracks} />)}</div>
     <Pager page={page} pages={pages} label="Collection pages" onPage={next => { void navigate({ search: { page: next } }); window.scrollTo({ top: 0 }); }} />

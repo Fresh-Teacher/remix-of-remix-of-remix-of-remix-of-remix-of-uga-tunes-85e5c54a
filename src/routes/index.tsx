@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 
 export const Route = createFileRoute('/')({
   loader: ({ context }) => context.queryClient.ensureQueryData(homeOptions()),
-  head: ({ loaderData }) => musicHead('Discover Ugandan music', 'Explore Fresh Music editorial picks, Ugandan icons, Lugaflow, gospel, dancehall and thousands of songs to discover.', loaderData?.featured[0]?.cover, '/'),
+  head: ({ loaderData }) => musicHead('Discover Ugandan music', 'Explore Binyanyanyanya editorial picks, Ugandan icons, Lugaflow, gospel, dancehall and thousands of songs to discover.', loaderData?.featured[0]?.cover, '/'),
   component: Discover, errorComponent: CatalogError, notFoundComponent: MissingMusic,
 });
 
@@ -22,7 +22,7 @@ function Discover() {
   const carousel = useFeaturedCarousel(featured.length);
   const { active, move } = carousel;
   return <div className="home-page">
-    <h1 className="sr-only">Fresh Music: stream Ugandan music</h1>
+    <h1 className="sr-only">Binyanyanyanya: stream Ugandan music</h1>
     <section className="spotlight" aria-label="Featured songs" aria-roledescription="carousel"
       onMouseEnter={() => { if (window.matchMedia('(hover: hover)').matches) carousel.setHovered(true); }}
       onMouseLeave={() => carousel.setHovered(false)}
@@ -52,9 +52,9 @@ function Discover() {
         {!carousel.reducedMotion && <Button variant="ghost" size="icon" className="carousel-arrow" aria-label={carousel.paused ? 'Resume slideshow' : 'Pause slideshow'} title={carousel.paused ? 'Resume slideshow' : 'Pause slideshow'} onClick={() => carousel.setPaused(!carousel.paused)}>{carousel.paused ? <Play /> : <Pause />}</Button>}
       </div>
     </section>
-    <header className="home-intro"><div><p className="home-eyebrow"><AudioLines className="size-4" />The sound of Uganda</p><h2>Explore Fresh Music</h2></div><Link to="/artists" search={{ letter: 'All', q: '', page: 1 }} className="home-catalog-link"><span>{data.totalTracks.toLocaleString()} songs<br />{data.totalArtists.toLocaleString()} artists</span><ArrowRight className="size-4" /></Link></header>
+    <header className="home-intro"><div><p className="home-eyebrow"><AudioLines className="size-4" />The sound of Uganda</p><h2>Explore Binyanyanyanya</h2></div><Link to="/artists" search={{ letter: 'All', q: '', page: 1 }} className="home-catalog-link"><span>{data.totalTracks.toLocaleString()} songs<br />{data.totalArtists.toLocaleString()} artists</span><ArrowRight className="size-4" /></Link></header>
     <section className="home-quick-section" aria-label="Quick picks"><h2>Quick picks</h2><div className="home-quick-grid">{data.quick.map(track => <QuickPick key={`${track.artistId}-${track.id}`} track={track} queue={data.quick} />)}</div></section>
-    <HomeShelf title="In the spotlight" eyebrow="The Fresh Music selection" seeAll={<Link to="/top-100" search={{ page: 1 }} className="see-all-link">See all</Link>}>{data.featured.map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={data.featured} />)}</HomeShelf>
+    <HomeShelf title="In the spotlight" eyebrow="The Binyanyanyanya selection" seeAll={<Link to="/top-100" search={{ page: 1 }} className="see-all-link">See all</Link>}>{data.featured.map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={data.featured} />)}</HomeShelf>
     <section className="home-section"><div className="home-section-heading"><div><p className="home-eyebrow">From Kampala and beyond</p><h2>Find your sound</h2></div></div><div className="home-mix-grid">{data.collections.map(collection => <HomeMix key={collection.id} collection={collection} />)}</div></section>
     <HomeCountdown tracks={data.countdown} />
     <HomeShelf title="Artists you love" eyebrow="Explore their catalogs" artist seeAll={<Link to="/artists" search={{ letter: 'All', q: '', page: 1 }} className="see-all-link">See all</Link>}>{data.artists.map(artist => <ArtistCard key={artist.id} artist={artist} />)}</HomeShelf>

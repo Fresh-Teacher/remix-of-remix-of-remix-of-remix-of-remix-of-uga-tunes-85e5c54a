@@ -19,7 +19,14 @@ afterEach(() => { cleanup(); vi.clearAllMocks(); });
 describe('Top bar', () => {
   it('shows the site name in the top bar', () => {
     render(<AppShell><div /></AppShell>);
-    expect(screen.getByText('Fresh Music')).toBeInTheDocument();
+    expect(screen.getByText('Binyanyanyanya')).toBeInTheDocument();
+  });
+
+  it('shows the brand logo picture beside the site name', () => {
+    render(<AppShell><div /></AppShell>);
+    const logo = document.querySelector('img.brand-logo');
+    expect(logo).not.toBeNull();
+    expect(logo!.getAttribute('src')).toContain('binyanyanyanya-logo.png');
   });
 
   it('keeps the search box closed until its icon is clicked, then focuses typing', () => {

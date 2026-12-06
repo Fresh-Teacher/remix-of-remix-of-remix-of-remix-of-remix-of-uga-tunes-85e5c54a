@@ -23,7 +23,7 @@ export const Route = createFileRoute('/artists')({
       context.queryClient.ensureQueryData(directoryOptions(deps.letter, deps.page)),
     ]);
   },
-  head: () => musicHead('Artists', 'Browse all 19,669 artists in the Fresh Music collection, from A to Z.', undefined, '/artists'),
+  head: () => musicHead('Artists', 'Browse all 19,669 artists in the Binyanyanyanya collection, from A to Z.', undefined, '/artists'),
   errorComponent: CatalogError,
   notFoundComponent: MissingMusic,
   component: ArtistsPage,

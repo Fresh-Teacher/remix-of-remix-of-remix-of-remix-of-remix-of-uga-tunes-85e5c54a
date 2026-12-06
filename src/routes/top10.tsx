@@ -1,3 +1,4 @@
+import logoAsset from "@/assets/binyanyanyanya-logo.png.asset.json";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import type { ReactNode, CSSProperties } from "react";
 import { useState } from "react";
@@ -8,7 +9,7 @@ import capturedCSS from "../styles/pages/top10.css?raw";
 
 export const Route = createFileRoute("/top10")({
   beforeLoad: () => { throw redirect({ to: '/', statusCode: 301 }); },
-  head: () => ({ meta: [{"title": "Top 10 Music Charts — Fresh Music"}, {"name": "description", "content": "Explore the Top 10 Ugandan music charts and popular tracks on Fresh Music."}, {"property": "og:title", "content": "Top 10 Music Charts — Fresh Music"}, {"property": "og:description", "content": "Explore the Top 10 Ugandan music charts and popular tracks on Fresh Music."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "Top 10 Music Charts — Binyanyanyanya"}, {"name": "description", "content": "Explore the Top 10 Ugandan music charts and popular tracks on Binyanyanyanya."}, {"property": "og:title", "content": "Top 10 Music Charts — Binyanyanyanya"}, {"property": "og:description", "content": "Explore the Top 10 Ugandan music charts and popular tracks on Binyanyanyanya."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   staticData: { importedDocument: { html: { "className": "i5sUPG_variable", "lang": "en" }, body: { "className": "\x6din-h-dvh", "data-site-import-popup-incomplete": "limit" } } },
   component: Index,
 });
@@ -335,7 +336,7 @@ function Index() {
         </main>
         <footer className={"hidden \x62order-t \x62order-border \x62g-chrome \x6dd:\x62lock"}>
           <div className={"mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-muted-foreground \x73m:\x66lex-row \x73m:\x69tems-center \x73m:\x6austify-between"}>
-            <p>© 2026 Fresh Music. All rights reserved. Developed by RopaTech.</p>
+            <p>© 2026 Binyanyanyanya. All rights reserved. Developed by RopaTech.</p>
             <nav aria-label="Footer">
               <ul className="flex flex-wrap gap-x-4 gap-y-2">
                 <li>
@@ -408,8 +409,8 @@ function ImportedHeader() {
   return (
     <header className={"sticky top-0 z-40 \x62order-b \x62order-border \x62g-chrome/\x395 pt-[env(safe-area-inset-top)] \x62ackdrop-blur \x73upports-[\x62ackdrop-filter]:\x62g-chrome/\x380"}>
       <div className={"mx-auto flex \x68-(\x2d-header-height) max-w-7xl items-center gap-4 px-4"}>
-        <a className="flex shrink-0 items-center" aria-label="Fresh Music home" href="/">
-          <img className="h-9 w-auto" style={{ color: "transparent" }} alt="Fresh Music" width="500" height="519" decoding="async" src="/site-assets/5e253e85eca759d8.png" />
+        <a className="flex shrink-0 items-center" aria-label="Binyanyanyanya home" href="/">
+          <img className="h-9 w-auto" style={{ color: "transparent" }} alt="Binyanyanyanya" width={36} height={36} decoding="async" src={logoAsset.url} />
         </a>
         <nav className={"hidden \x6dd:\x62lock"} aria-label="Main">
           <ul className="flex items-center gap-1">
