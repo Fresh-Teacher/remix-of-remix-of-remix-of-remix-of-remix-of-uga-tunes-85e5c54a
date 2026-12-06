@@ -38,3 +38,4 @@ use the editor.
 - Keep thumbnail navigation separate from play/pause and download actions; shared song rows and collection cards must not nest interactive controls inside links.
 - Collection pages reuse the homepage collection catalog through the shared query so the displayed songs match the selected collection.
 - Search song results carry no audio; load the artist catalog on play to get the playable track and queue. Search filter lives in the URL `type` param (omitted = All).
+- Drawer destinations use SheetClose-wrapped router links and its search closes the drawer before navigation, so listeners immediately see the destination.

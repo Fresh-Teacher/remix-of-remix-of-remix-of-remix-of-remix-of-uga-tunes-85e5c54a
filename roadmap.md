@@ -74,3 +74,7 @@ External action: publishing and deployed-site verification remain unrequested.
 - [x] Show the name in capital letters BINYANYANYANYA with "Tuliku, Kwetuli" beneath it.
 - [x] Make both the name and the tagline open the home page when clicked.
 - [x] Test the top bar rules and verify phone, desktop and the side menu.
+
+# Expanded side navigation
+- [x] Add clickable branding, search, primary links, genres/collections and site information.
+- [x] Test drawer actions and verify the phone layout.

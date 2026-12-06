@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from '@tanstack/react-router';
-import { Compass, Users, Home, Menu, Search, X } from 'lucide-react';
+import { Compass, Users, Home, Menu, Search, X, Trophy, Music2, Mic2, Heart, Flame, Radio, AudioLines, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetClose } from '@/components/ui/sheet';
@@ -16,7 +16,7 @@ export function AppShell({children}:{children:ReactNode}) {
   const [searchOpen, setSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
-  const search=(q:string)=>{setSearchOpen(false);void navigate({to:'/search',search:{q,page:1}});};
+  const search=(q:string)=>{setSearchOpen(false);setMenuOpen(false);void navigate({to:'/search',search:{q,page:1}});};
   useEffect(()=>{setSearchOpen(false);},[path]);
   useEffect(()=>{
     if(searchOpen) searchRef.current?.querySelector('input')?.focus();
@@ -27,12 +27,27 @@ export function AppShell({children}:{children:ReactNode}) {
     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
       <SheetTrigger asChild><Button variant="ghost" size="icon" className="shrink-0 md:hidden" aria-label="Open navigation menu" title="Open navigation menu"><Menu /></Button></SheetTrigger>
       <SheetContent side="left" className="side-navigation" aria-describedby={undefined}>
-        <SheetTitle className="flex items-center gap-3"><BrandMark/><BrandText/></SheetTitle>
+        <SheetTitle className="side-brand-title"><SheetClose asChild><Link to="/" className="brand side-brand" aria-label="Binyanyanyanya home"><BrandMark/><BrandText/></Link></SheetClose></SheetTitle>
+        <div className="side-search"><SearchForm value="" onSearch={search}/></div>
         <nav aria-label="Side navigation" className="side-links">
+          <h3 className="side-section-title">Explore music</h3>
           <SheetClose asChild><Button asChild variant="ghost" className={path==='/'?'side-link active':'side-link'}><Link to="/" aria-current={path==='/'?'page':undefined}><Home />Home</Link></Button></SheetClose>
           <SheetClose asChild><Button asChild variant="ghost" className={path.startsWith('/artist')?'side-link active':'side-link'}><Link to="/artists" search={{letter:'All',q:'',page:1}} aria-current={path.startsWith('/artist')?'page':undefined}><Users />Artists</Link></Button></SheetClose>
+          <SheetClose asChild><Button asChild variant="ghost" className={path==='/search'?'side-link active':'side-link'}><Link to="/search" search={{q:'',page:1}} aria-current={path==='/search'?'page':undefined}><Search />Search</Link></Button></SheetClose>
+          <SheetClose asChild><Button asChild variant="ghost" className={path==='/top-100'?'side-link active':'side-link'}><Link to="/top-100" search={{page:1}} aria-current={path==='/top-100'?'page':undefined}><Trophy />Top 100</Link></Button></SheetClose>
           <SheetClose asChild><Button asChild variant="ghost" className="side-link"><Link to="/" hash="explore"><Compass />Discover</Link></Button></SheetClose>
+          <h3 className="side-section-title side-section-divider">Genres & collections</h3>
+          {[
+            {id:'lugaflow',title:'Lugaflow essentials',icon:Mic2},
+            {id:'gospel',title:'Gospel & inspiration',icon:Heart},
+            {id:'dancehall',title:'Dancehall selection',icon:Flame},
+            {id:'voices',title:'Beautiful voices',icon:AudioLines},
+            {id:'classics',title:'Ugandan classics',icon:Radio},
+            {id:'next',title:'More artists to know',icon:Sparkles},
+          ].map(({id,title,icon:Icon})=><SheetClose asChild key={id}><Button asChild variant="ghost" className={path===`/mix/${id}`?'side-link active':'side-link'}><Link to="/mix/$mixId" params={{mixId:id}} search={{page:1}} aria-current={path===`/mix/${id}`?'page':undefined}><Icon />{title}</Link></Button></SheetClose>)}
+          <SheetClose asChild><Button asChild variant="ghost" className="side-link"><Link to="/search" search={{q:'Kadongo Kamu',page:1}}><Music2 />Kadongo Kamu</Link></Button></SheetClose>
         </nav>
+        <footer className="side-footer"><p>Tuliku, Kwetuli</p><nav aria-label="Side menu information"><SheetClose asChild><Link to="/about">About</Link></SheetClose><SheetClose asChild><Link to="/privacy">Privacy</Link></SheetClose><SheetClose asChild><Link to="/terms">Terms</Link></SheetClose><SheetClose asChild><Link to="/copyright">Copyright</Link></SheetClose></nav></footer>
       </SheetContent>
     </Sheet>
     <Link to="/" aria-label="Binyanyanyanya home" className="brand"><BrandMark/><BrandText/></Link>

@@ -74,3 +74,16 @@ describe('Top bar', () => {
     expect(screen.getByRole('button', { name: 'Open search' })).toBeInTheDocument();
   });
 });
+
+describe('Side navigation', () => {
+  it('submits its search and closes the drawer', () => {
+    render(<AppShell><div /></AppShell>);
+    fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    const drawer = screen.getByRole('dialog');
+    const input = within(drawer).getByLabelText('Search artists or songs');
+    fireEvent.change(input, { target: { value: '  sheebah  ' } });
+    fireEvent.submit(input.closest('form')!);
+    expect(navigate).toHaveBeenCalledWith({ to: '/search', search: { q: 'sheebah', page: 1 } });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});
